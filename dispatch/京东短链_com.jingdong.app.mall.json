@@ -1,0 +1,23 @@
+{
+  "id": "cloud_dispatch_jd_short_link",
+  "name": "京东短链",
+  "category": "dispatch",
+  "enabled": true,
+  "actionMode": "webview_resolve_and_open",
+  "matchType": "regex",
+  "matchRegex": ".*(?:kurl.*\\.cn|kzurl.*\\.cn|y-08\\.com).*",
+  "parameterRegex": "",
+  "triggerRegexes": [
+    ".*(?:kurl.*\\.cn|kzurl.*\\.cn|y-08\\.com).*"
+  ],
+  "extractionRegexes": [],
+  "parseAfterRedirect": true,
+  "clearClipboardAfterJump": false,
+  "target": {
+    "type": "url",
+    "template": "${redirectUrl}",
+    "packageName": "",
+    "action": "android.intent.action.VIEW"
+  },
+  "createdAt": 1795529033994
+}

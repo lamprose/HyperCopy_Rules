@@ -3,7 +3,7 @@ const path = require('path')
 
 const root = path.resolve(__dirname, '..')
 const publicDir = path.join(root, 'docs', 'public', 'rules')
-const srcDirs = ['link', 'text']
+const srcDirs = ['link', 'text', 'dispatch']
 
 const index = []
 

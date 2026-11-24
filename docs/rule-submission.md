@@ -22,6 +22,7 @@
 
 - 链接跳转规则（`category: "link"`）→ 放到 `link` 文件夹
 - 口令/文本识别规则（`category: "text"` 或 `address`）→ 放到 `text` 文件夹
+- 二次分发规则（`category: "dispatch"`）→ 放到 `dispatch` 文件夹
 
 ## 提交步骤
 
@@ -33,7 +34,7 @@
 ### 第二步：上传规则文件
 
 1. 进入你 Fork 的仓库
-2. 进入 `link` 或 `text` 文件夹（根据规则类型选择）
+2. 进入 `link`、`text` 或 `dispatch` 文件夹（根据规则类型选择）
 3. 点击 `Add file` → `Upload files`
 4. 将你的 `.json` 规则文件拖入或选择上传
 5. 在下方填写提交信息，例如 `添加 B站视频规则`

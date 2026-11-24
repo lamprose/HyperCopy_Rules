@@ -22,6 +22,7 @@ Place the file in the corresponding folder based on the rule type:
 
 - Link redirect rules (`category: "link"`) → put in the `link` folder
 - Password/text recognition rules (`category: "text"` or `address`) → put in the `text` folder
+- Secondary dispatch rules (`category: "dispatch"`) → put in the `dispatch` folder
 
 ## Submission Steps
 
@@ -33,7 +34,7 @@ Place the file in the corresponding folder based on the rule type:
 ### Step 2: Upload the Rule File
 
 1. Open your forked repository
-2. Navigate to the `link` or `text` folder (based on the rule type)
+2. Navigate to the `link`, `text` or `dispatch` folder (based on the rule type)
 3. Tap `Add file` → `Upload files`
 4. Drag in or select your `.json` rule file
 5. Fill in the commit message below, e.g. `Add Bilibili video rule`

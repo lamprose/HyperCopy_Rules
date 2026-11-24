@@ -1,0 +1,23 @@
+{
+  "id": "cloud_dispatch_qq_group_share",
+  "name": "QQ群分享",
+  "category": "dispatch",
+  "enabled": true,
+  "actionMode": "webview_resolve_and_open",
+  "matchType": "regex",
+  "matchRegex": ".*qun\\.qq\\.com/\\S*.*busi_data=.*",
+  "parameterRegex": "",
+  "triggerRegexes": [
+    ".*qun\\.qq\\.com/\\S*.*busi_data=.*"
+  ],
+  "extractionRegexes": [],
+  "parseAfterRedirect": true,
+  "clearClipboardAfterJump": false,
+  "target": {
+    "type": "url",
+    "template": "${redirectUrl}",
+    "packageName": "",
+    "action": "android.intent.action.VIEW"
+  },
+  "createdAt": 1795529158118
+}
