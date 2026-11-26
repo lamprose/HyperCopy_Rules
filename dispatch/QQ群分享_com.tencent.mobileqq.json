@@ -9,5 +9,6 @@
   "extractRegex": "",
   "clearClipboardAfterJump": false,
   "template": "${redirectUrl}",
+  "targetPackage": "com.tencent.mobileqq",
   "createdAt": 1795529158118
 }

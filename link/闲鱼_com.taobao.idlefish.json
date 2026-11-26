@@ -2,11 +2,11 @@
   "name": "闲鱼",
   "category": "link",
   "enabled": true,
-  "matchType": "regex",
-  "matchContent": ".*m\\.tb\\.cn.*",
-  "extractRegex": ".*(https:.*) .*",
+  "matchType": "contains",
+  "matchContent": "https:\/\/h5.m.goofish.com\/",
+  "extractRegex": "",
   "clearClipboardAfterJump": true,
-  "template": "fleamarket:\/\/2.taobao.com\/onepiece?h5Url=${url:input}",
+  "template": "${input}",
   "targetPackage": "com.taobao.idlefish",
   "createdAt": 1783616641063
 }

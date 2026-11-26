@@ -9,5 +9,6 @@
   "extractRegex": "(?:https?://)?(?:www\\.)?coolapk1s\\.com(/[^\\s]*)",
   "clearClipboardAfterJump": false,
   "template": "https://www.coolapk.com${raw:r}",
+  "targetPackage": "com.coolapk.market",
   "createdAt": 1795529033994
 }

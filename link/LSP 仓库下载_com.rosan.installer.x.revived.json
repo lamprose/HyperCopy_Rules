@@ -1,0 +1,14 @@
+{
+  "id": "1c46ce0a-2437-40ac-829b-ec42a4b816d6",
+  "name": "LSP 仓库下载",
+  "category": "link",
+  "enabled": true,
+  "matchType": "contains",
+  "matchContent": "https:\/\/assets.lsposed.org\/Xposed-Modules-Repo\/",
+  "extractRegex": "",
+  "urlParsingEnabled": false,
+  "template": "${input}",
+  "targetPackage": "com.rosan.installer.x.revived/com.rosan.installer.ui.activity.InstallerActivity",
+  "clearClipboardAfterJump": true,
+  "createdAt": 1795694653175
+}

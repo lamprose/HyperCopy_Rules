@@ -9,5 +9,6 @@
   "extractRegex": "",
   "clearClipboardAfterJump": false,
   "template": "${redirectUrl}",
+  "targetPackage": "com.sina.weibo",
   "createdAt": 1795529033994
 }
