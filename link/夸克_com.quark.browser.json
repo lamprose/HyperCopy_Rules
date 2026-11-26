@@ -3,22 +3,11 @@
   "name": "夸克",
   "category": "link",
   "enabled": true,
-  "actionMode": "direct_open",
-  "matchRegex": "pan\\.quark\\.cn",
-  "parameterRegex": ".*(.+).*",
-  "triggerRegexes": [
-    "pan\\.quark\\.cn"
-  ],
-  "extractionRegexes": [
-    ".*(.+).*"
-  ],
-  "parseAfterRedirect": false,
+  "matchType": "regex",
+  "matchContent": "pan\\.quark\\.cn",
+  "extractRegex": ".*(.+).*",
   "clearClipboardAfterJump": true,
-  "target": {
-    "type": "url",
-    "template": "qklink:\/\/www.uc.cn\/b20b84fd735a8dd3f7541129bacc4e9a?action=open_url&url=${url:input}",
-    "packageName": "com.quark.browser",
-    "action": "android.intent.action.VIEW"
-  },
+  "template": "qklink:\/\/www.uc.cn\/b20b84fd735a8dd3f7541129bacc4e9a?action=open_url&url=${url:input}",
+  "targetPackage": "com.quark.browser",
   "createdAt": 1782893786186
 }

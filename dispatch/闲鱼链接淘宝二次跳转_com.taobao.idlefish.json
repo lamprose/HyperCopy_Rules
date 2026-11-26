@@ -3,21 +3,11 @@
   "name": "闲鱼链接淘宝二次跳转",
   "category": "dispatch",
   "enabled": true,
-  "actionMode": "webview_resolve_and_open",
+  "actionMode": "http_resolve",
   "matchType": "regex",
-  "matchRegex": ".*https?://m\\.tb\\.cn/\\S+.*",
-  "parameterRegex": "",
-  "triggerRegexes": [
-    ".*https?://m\\.tb\\.cn/\\S+.*"
-  ],
-  "extractionRegexes": [],
-  "parseAfterRedirect": true,
+  "matchContent": ".*https?://m\\.tb\\.cn/\\S+.*",
+  "extractRegex": "",
   "clearClipboardAfterJump": false,
-  "target": {
-    "type": "url",
-    "template": "${redirectUrl}",
-    "packageName": "",
-    "action": "android.intent.action.VIEW"
-  },
+  "template": "${redirectUrl}",
   "createdAt": 1795529033994
 }

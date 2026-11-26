@@ -3,21 +3,11 @@
   "name": "京东短链",
   "category": "dispatch",
   "enabled": true,
-  "actionMode": "webview_resolve_and_open",
+  "actionMode": "http_resolve",
   "matchType": "regex",
-  "matchRegex": ".*(?:kurl.*\\.cn|kzurl.*\\.cn|y-08\\.com).*",
-  "parameterRegex": "",
-  "triggerRegexes": [
-    ".*(?:kurl.*\\.cn|kzurl.*\\.cn|y-08\\.com).*"
-  ],
-  "extractionRegexes": [],
-  "parseAfterRedirect": true,
+  "matchContent": ".*(?:kurl.*\\.cn|kzurl.*\\.cn|y-08\\.com).*",
+  "extractRegex": "",
   "clearClipboardAfterJump": false,
-  "target": {
-    "type": "url",
-    "template": "${redirectUrl}",
-    "packageName": "",
-    "action": "android.intent.action.VIEW"
-  },
+  "template": "${redirectUrl}",
   "createdAt": 1795529033994
 }

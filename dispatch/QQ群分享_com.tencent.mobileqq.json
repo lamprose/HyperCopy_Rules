@@ -3,21 +3,11 @@
   "name": "QQ群分享",
   "category": "dispatch",
   "enabled": true,
-  "actionMode": "webview_resolve_and_open",
+  "actionMode": "http_resolve",
   "matchType": "regex",
-  "matchRegex": ".*qun\\.qq\\.com/\\S*.*busi_data=.*",
-  "parameterRegex": "",
-  "triggerRegexes": [
-    ".*qun\\.qq\\.com/\\S*.*busi_data=.*"
-  ],
-  "extractionRegexes": [],
-  "parseAfterRedirect": true,
+  "matchContent": ".*qun\\.qq\\.com/\\S*.*busi_data=.*",
+  "extractRegex": "",
   "clearClipboardAfterJump": false,
-  "target": {
-    "type": "url",
-    "template": "${redirectUrl}",
-    "packageName": "",
-    "action": "android.intent.action.VIEW"
-  },
+  "template": "${redirectUrl}",
   "createdAt": 1795529158118
 }

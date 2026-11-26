@@ -3,24 +3,10 @@
   "name": "123网盘",
   "category": "link",
   "enabled": true,
-  "actionMode": "parse_and_open",
-  "matchRegex": "123pan\\.com",
-  "parameterRegex": "\\\/(?:s|123pan)\\\/([^#&?.\\\/]+)",
-  "triggerRegexes": [
-    "123pan\\.com",
-    "123pan\\.cn",
-    "www\\.123\\d{3}\\.com"
-  ],
-  "extractionRegexes": [
-    "\\\/(?:s|123pan)\\\/([^#&?.\\\/]+)",
-    "(?:[?&]pwd=|(?:提取码|访问码|密码)\\s*[:：]?\\s*)([^#&?\\s]+)"
-  ],
-  "parseAfterRedirect": false,
+  "matchType": "regex",
+  "matchContent": "(?:123pan\\.com)|(?:123pan\\.cn)|(?:www\\.123\\d{3}\\.com)",
+  "extractRegex": "(?s)\\A(?=.*?\\/(?:s|123pan)\\/([^#&?.\\/\\s]+))(?:(?=.*?(?:[?&]pwd=|(?:提取码|访问码|密码)\\s*[:：]?\\s*)([^#&?\\s]+)))?",
   "clearClipboardAfterJump": true,
-  "target": {
-    "type": "url",
-    "template": "pan:\/\/umeng.com\/share\/list?sharePwd=${r2}&_sdk_=umeng&action=share_list&shareKey=${r1}",
-    "packageName": "com.mfcloudcalculate.networkdisk",
-    "action": "android.intent.action.VIEW"
-  }
+  "template": "pan://umeng.com/share/list?sharePwd=${r_2}&_sdk_=umeng&action=share_list&shareKey=${r}",
+  "targetPackage": "com.mfcloudcalculate.networkdisk"
 }

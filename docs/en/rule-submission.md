@@ -9,7 +9,7 @@ When you've tested a rule and want to share it with all users, you can submit it
 
 ## Naming Convention
 
-Rule files use the `RuleName_PackageName.json` format:
+Rule files use the `RuleName_targetPackage.json` format:
 
 - **Rule Name**: An identifiable name — may differ from the `name` field inside the rule; only used for the cloud repository list display
 - **Package Name**: The target app's package name, e.g. `tv.danmaku.bili`, `com.ss.android.ugc.aweme`
@@ -21,8 +21,40 @@ Examples: `Bilibili_tv.danmaku.bili.json`, `Douyin_com.ss.android.ugc.aweme.json
 Place the file in the corresponding folder based on the rule type:
 
 - Link redirect rules (`category: "link"`) → put in the `link` folder
-- Password/text recognition rules (`category: "text"` or `address`) → put in the `text` folder
+- Password/text recognition rules (`category: "text"`) → put in the `text` folder
 - Secondary dispatch rules (`category: "dispatch"`) → put in the `dispatch` folder
+
+`category` must match the folder. Legacy `address` and `express` values are read as `text`; new rules no longer use them.
+
+## Rule File Format
+
+A rule file is a **flat** single JSON object — every field sits at the top level:
+
+```json
+{
+  "id": "bilibili_video_parse_open",
+  "name": "Bilibili Video",
+  "category": "link",
+  "enabled": true,
+  "matchType": "regex",
+  "matchContent": ".*bilibili\\.com.*",
+  "extractRegex": ".*\\/video\\/((?:BV[0-9A-Za-z]+|av[0-9]+)).*",
+  "clearClipboardAfterJump": true,
+  "template": "bilibili://video/${r}",
+  "targetPackage": "tv.danmaku.bili",
+  "createdAt": 1782825612716
+}
+```
+
+Before submitting, confirm:
+
+- Matching and extraction each use a single string field — `matchContent` and `extractRegex` — not the legacy `triggerRegexes` / `extractionRegexes` arrays
+- The target template lives in the top-level `template` and the target package in `targetPackage`; they are no longer nested inside a `target` object
+- Normal rules (`link` / `text`) omit `actionMode`; only `dispatch` rules carry one
+- A `dispatch` rule's `actionMode` is `parse_resolve` / `http_resolve` / `webview_resolve`
+- Template variable names match the app version (capture groups use `${r}` and `${r_2}`)
+
+See the [Creating Rules](./rule-creation) page for the full field and variable reference.
 
 ## Submission Steps
 
@@ -53,8 +85,8 @@ Place the file in the corresponding folder based on the rule type:
 ```markdown
 ## Rule Details
 - Rule name: Bilibili Video
+- Rule category: link
 - Target app: Bilibili (tv.danmaku.bili)
-- Action mode: parse_and_open
 
 ## Test Case
 - Copied content: https://www.bilibili.com/video/BV1xx
@@ -69,6 +101,6 @@ After submission, the repository maintainer will review it. Once approved and me
 ## Notes
 
 - Test the rule locally before submitting to ensure it redirects correctly (see the [Creating Rules](./rule-creation) page for testing methods)
-- The rule file must be valid JSON with complete fields
+- The rule file must be valid JSON and follow the flat structure described in "Rule File Format" above
 - If a similar rule for the same app already exists, consider modifying the original instead of submitting a duplicate
 - The package name must match the target app's actual package name, otherwise the redirect won't work

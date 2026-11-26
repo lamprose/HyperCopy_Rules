@@ -3,21 +3,9 @@
   "name": "阿里云盘",
   "category": "link",
   "enabled": true,
-  "actionMode": "direct_open",
-  "matchRegex": "aliyundrive\\.com|alipan\\.com",
-  "parameterRegex": ".(.+).",
-  "triggerRegexes": [
-    "aliyundrive\\.com",
-    "alipan\\.com"
-  ],
-  "extractionRegexes": [
-    ".(.+)."
-  ],
-  "parseAfterRedirect": false,
-  "target": {
-    "type": "url",
-    "template": "${url:input}",
-    "packageName": "com.alicloud.databox",
-    "action": "android.intent.action.VIEW"
-  }
+  "matchType": "regex",
+  "matchContent": "aliyundrive\\.com|alipan\\.com",
+  "extractRegex": ".(.+).",
+  "template": "${url:input}",
+  "targetPackage": "com.alicloud.databox"
 }

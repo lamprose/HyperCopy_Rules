@@ -2,20 +2,9 @@
   "name": "浏览器",
   "category": "link",
   "enabled": true,
-  "actionMode": "direct_open",
-  "matchRegex": "https?:\/\/[^\\s]+",
-  "parameterRegex": ".*",
-  "triggerRegexes": [
-    "https?:\/\/[^\\s]+"
-  ],
-  "extractionRegexes": [
-    "(https?:\/\/[^\\s]+)"
-  ],
-  "parseAfterRedirect": false,
-  "target": {
-    "type": "url",
-    "template": "${url:input}",
-    "action": "android.intent.action.VIEW"
-  },
+  "matchType": "regex",
+  "matchContent": "https?:\/\/[^\\s]+",
+  "extractRegex": "(https?://[^\\s]+)",
+  "template": "${url:input}",
   "createdAt": 1752200000000
 }

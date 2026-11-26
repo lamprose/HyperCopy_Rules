@@ -2,22 +2,11 @@
   "name": "美团",
   "category": "link",
   "enabled": true,
-  "actionMode": "direct_open",
-  "matchRegex": ".*dpurl\\.cn.*",
-  "parameterRegex": ".*(.+).*",
-  "triggerRegexes": [
-    ".*dpurl\\.cn.*"
-  ],
-  "extractionRegexes": [
-    ".*(.+).*"
-  ],
-  "parseAfterRedirect": false,
+  "matchType": "regex",
+  "matchContent": ".*dpurl\\.cn.*",
+  "extractRegex": ".*(.+).*",
   "clearClipboardAfterJump": true,
-  "target": {
-    "type": "url",
-    "template": "imeituan://www.meituan.com/web?notitlebar=1&url=${url:input}",
-    "packageName": "com.sankuai.meituan",
-    "action": "android.intent.action.VIEW"
-  },
+  "template": "imeituan://www.meituan.com/web?notitlebar=1&url=${url:input}",
+  "targetPackage": "com.sankuai.meituan",
   "createdAt": 1782918046963
 }

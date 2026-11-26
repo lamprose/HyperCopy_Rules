@@ -3,21 +3,11 @@
   "name": "短链t.cn",
   "category": "dispatch",
   "enabled": true,
-  "actionMode": "webview_resolve_and_open",
+  "actionMode": "http_resolve",
   "matchType": "regex",
-  "matchRegex": ".*https?://(?:www\\.)?t\\.cn/\\S+.*",
-  "parameterRegex": "",
-  "triggerRegexes": [
-    ".*https?://(?:www\\.)?t\\.cn/\\S+.*"
-  ],
-  "extractionRegexes": [],
-  "parseAfterRedirect": true,
+  "matchContent": ".*https?://(?:www\\.)?t\\.cn/\\S+.*",
+  "extractRegex": "",
   "clearClipboardAfterJump": false,
-  "target": {
-    "type": "url",
-    "template": "${redirectUrl}",
-    "packageName": "",
-    "action": "android.intent.action.VIEW"
-  },
+  "template": "${redirectUrl}",
   "createdAt": 1795529033994
 }

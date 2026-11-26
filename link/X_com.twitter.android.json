@@ -1,21 +1,10 @@
 {
   "name": "X",
   "category": "link",
-  "actionMode": "direct_open",
-  "matchRegex": ".*x\\.com.*|.*twitter\\.com.*",
-  "parameterRegex": ".*(.+).*",
-  "triggerRegexes": [
-    ".*x\\.com.*|.*twitter\\.com.*"
-  ],
-  "extractionRegexes": [
-    ".*(.+).*"
-  ],
-  "parseAfterRedirect": false,
-  "target": {
-    "type": "url",
-    "template": "${input}",
-    "packageName": "com.twitter.android",
-    "action": "android.intent.action.VIEW"
-  },
+  "matchType": "regex",
+  "matchContent": ".*x\\.com.*|.*twitter\\.com.*",
+  "extractRegex": ".*(.+).*",
+  "template": "${input}",
+  "targetPackage": "com.twitter.android",
   "createdAt": 1782908164124
 }

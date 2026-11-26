@@ -3,21 +3,11 @@
   "name": "酷安提取",
   "category": "dispatch",
   "enabled": true,
-  "actionMode": "webview_resolve_and_open",
+  "actionMode": "http_resolve",
   "matchType": "regex",
-  "matchRegex": ".*www\\.coolapk\\.com/link\\?url=.*",
-  "parameterRegex": "",
-  "triggerRegexes": [
-    ".*www\\.coolapk\\.com/link\\?url=.*"
-  ],
-  "extractionRegexes": [],
-  "parseAfterRedirect": true,
+  "matchContent": ".*www\\.coolapk\\.com/link\\?url=.*",
+  "extractRegex": "",
   "clearClipboardAfterJump": false,
-  "target": {
-    "type": "url",
-    "template": "${redirectUrl}",
-    "packageName": "",
-    "action": "android.intent.action.VIEW"
-  },
+  "template": "${redirectUrl}",
   "createdAt": 1795529033994
 }

@@ -21,8 +21,40 @@
 根据规则类型放到对应文件夹：
 
 - 链接跳转规则（`category: "link"`）→ 放到 `link` 文件夹
-- 口令/文本识别规则（`category: "text"` 或 `address`）→ 放到 `text` 文件夹
+- 口令/文本识别规则（`category: "text"`）→ 放到 `text` 文件夹
 - 二次分发规则（`category: "dispatch"`）→ 放到 `dispatch` 文件夹
+
+`category` 必须与所在文件夹一致；旧规则中的 `address`、`express` 会被读作 `text`，新规则不再使用这两个取值。
+
+## 规则文件格式
+
+规则文件是**扁平结构**的单个 JSON 对象，字段直接写在顶层：
+
+```json
+{
+  "id": "bilibili_video_parse_open",
+  "name": "B站视频",
+  "category": "link",
+  "enabled": true,
+  "matchType": "regex",
+  "matchContent": ".*bilibili\\.com.*",
+  "extractRegex": ".*\\/video\\/((?:BV[0-9A-Za-z]+|av[0-9]+)).*",
+  "clearClipboardAfterJump": true,
+  "template": "bilibili://video/${r}",
+  "targetPackage": "tv.danmaku.bili",
+  "createdAt": 1782825612716
+}
+```
+
+提交前请确认：
+
+- 匹配与提取各只有一个字符串字段 `matchContent` 和 `extractRegex`，不使用 `triggerRegexes` / `extractionRegexes` 数组
+- 目标模板写在顶层 `template`，目标包名写在顶层 `targetPackage`，不再嵌套在 `target` 对象中
+- 普通规则（`link` / `text`）不写 `actionMode`；只有 `dispatch` 规则需要写 `actionMode`
+- `dispatch` 规则的 `actionMode` 取 `parse_resolve` / `http_resolve` / `webview_resolve`
+- 模板变量名与应用版本一致（捕获组使用 `${r}`、`${r_2}`）
+
+完整字段与变量说明见[制作规则](./rule-creation)页面。
 
 ## 提交步骤
 
@@ -53,8 +85,8 @@
 ```markdown
 ## 规则说明
 - 规则名称：B站视频
+- 规则类别：link
 - 目标应用：哔哩哔哩（tv.danmaku.bili）
-- 执行模式：parse_and_open
 
 ## 测试用例
 - 复制内容：https://www.bilibili.com/video/BV1xx
@@ -69,6 +101,6 @@
 ## 注意事项
 
 - 提交前请先在本地测试规则，确保可正常跳转（测试方法见[制作规则](./rule-creation)页面）
-- 规则文件需为合法 JSON 格式，字段完整
+- 规则文件需为合法 JSON 格式，且符合上方「规则文件格式」的扁平结构
 - 同一应用的相同功能规则若已存在，建议在原规则基础上修改而非重复提交
 - 包名需与目标 App 实际包名一致，否则跳转无效

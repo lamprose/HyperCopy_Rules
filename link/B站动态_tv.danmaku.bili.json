@@ -3,21 +3,10 @@
   "name": "B站动态",
   "category": "link",
   "enabled": true,
-  "actionMode": "parse_and_open",
-  "matchRegex": ".*[tm].bilibili.com\/(opus\/|dynamic\/)?\\d+.*",
-  "parameterRegex": ".*[tm].bilibili.com\/(opus\/|dynamic\/)?(\\d+).*",
-  "triggerRegexes": [
-    ".*[tm].bilibili.com\/(opus\/|dynamic\/)?\\d+.*"
-  ],
-  "extractionRegexes": [
-    ".*[tm].bilibili.com\/(opus\/|dynamic\/)?(\\d+).*"
-  ],
-  "parseAfterRedirect": false,
-  "target": {
-    "type": "url",
-    "template": "bilibili:\/\/following\/detail\/${r1_2}",
-    "packageName": "tv.danmaku.bili",
-    "action": "android.intent.action.VIEW"
-  },
+  "matchType": "regex",
+  "matchContent": ".*[tm].bilibili.com\/(opus\/|dynamic\/)?\\d+.*",
+  "extractRegex": ".*[tm].bilibili.com\/(opus\/|dynamic\/)?(\\d+).*",
+  "template": "bilibili:\/\/following\/detail\/${r_2}",
+  "targetPackage": "tv.danmaku.bili",
   "createdAt": 1784890744587
 }

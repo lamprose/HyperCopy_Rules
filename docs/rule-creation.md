@@ -39,19 +39,73 @@ HyperCopy 支持自定义规则，让你可以为任意应用编写复制直达�
 | 字段 | 作用 | 示例 |
 |------|------|------|
 | 规则名称 | 方便识别和管理 | B站视频 |
-| 执行模式 | 决定如何处理复制内容 | 见下方说明 |
-| 匹配正则 | 判断复制内容是否命中本规则 | `.*bilibili\.com.*` |
-| 参数正则 | 从复制内容中提取参数 | `.*\/video\/(BV[0-9A-Za-z]+).*` |
-| 目标模板 | 拼接最终打开地址 | `bilibili://video/${p1}` |
-| 目标包名 | 要打开的应用包名 | `tv.danmaku.bili` |
+| 规则类别 | 决定规则用途与存放目录 | `link` |
+| 匹配方式 | 判断复制内容如何与匹配内容比对 | `regex` |
+| 匹配内容（`matchContent`） | 判断复制内容是否命中本规则，仅一个字符串 | `.*bilibili\.com.*` |
+| 参数正则（`extractRegex`） | 从复制内容中提取参数，仅一个字符串；可留空 | `.*\/video\/(BV[0-9A-Za-z]+).*` |
+| URL 解析（`urlParsingEnabled`） | 是否生成 URL 组件变量，默认关闭 | `false` |
+| 目标模板（`template`） | 拼接最终打开地址 | `bilibili://video/${r}` |
+| 目标包名（`targetPackage`） | 要打开的应用包名 | `tv.danmaku.bili` |
 
-### 选择执行模式
+规则 JSON 是**扁平结构**，目标模板与目标包名直接写在顶层，不再嵌套在 `target` 对象里：
 
-根据复制内容的特征选择对应的处理方式：
+```json
+{
+  "id": "bilibili_video_parse_open",
+  "name": "B站视频",
+  "category": "link",
+  "enabled": true,
+  "matchType": "regex",
+  "matchContent": ".*bilibili\\.com.*",
+  "extractRegex": ".*\\/video\\/((?:BV[0-9A-Za-z]+|av[0-9]+)).*",
+  "clearClipboardAfterJump": true,
+  "template": "bilibili://video/${r}",
+  "targetPackage": "tv.danmaku.bili",
+  "createdAt": 1782825612716
+}
+```
 
-- **解析后打开**（`parse_and_open`）：复制内容里包含 ID，需要提取后拼接到模板。例如复制 `bilibili.com/video/BV1xx`，提取 `BV1xx` 后打开 `bilibili://video/BV1xx`
-- **直接打开**（`direct_open`）：目标 App 自己能识别内容，直接传给目标 App 处理。例如复制一段地址文本，直接交给高德地图搜索
-- **网页解析后打开**（`webview_resolve_and_open`）：短链接必须经过网页跳转才能拿到 App 跳转地址。例如抖音 `v.douyin.com` 短链接
+每条规则只保留 `matchContent` 和 `extractRegex` 两个正则字段，不再保存 `triggerRegexes` / `extractionRegexes` 数组。参数正则为空时跳过提取，仍可使用 `${input}`。
+
+迁移多正则规则时，能等价合并的合并成一个正则，无法等价合并的拆成独立规则，并分别核对捕获组与模板变量；不要仅保留第一个模式而丢失其余匹配能力。
+
+### 规则类别
+
+`category` 决定规则的用途，同时也是云端仓库中的存放目录：
+
+| 类别 | 含义 | 目录 |
+|------|------|------|
+| `link` | 链接跳转规则，命中后直接构造目标 Intent | `link/` |
+| `text` | 口令/文本识别规则 | `text/` |
+| `dispatch` | 二次分发规则，只把内容变换成新内容 | `dispatch/` |
+
+旧规则中的 `address`、`express` 会被读作 `text`，新规则不再使用这两个取值。
+
+### 匹配方式
+
+`matchType` 对所有类别生效，缺省为 `regex`：
+
+| 取值 | 含义 |
+|------|------|
+| `regex` | 按正则表达式匹配 |
+| `contains` | 按普通文本做包含匹配（忽略大小写） |
+| `exact` | 按普通文本做精确匹配（忽略大小写） |
+
+选择 `contains` 或 `exact` 时，匹配内容按普通文本填写，无需转义正则符号。
+
+### 执行方式
+
+**普通规则**（`link` / `text`）不再写出 `actionMode`，命中后统一从参数正则提取参数，再把结果代入目标模板构造 Intent。旧规则里的 `parse_and_open` / `direct_open` / `webview_resolve_and_open` 只作兼容读取，导入后不再影响跳转。
+
+目标模板为空时按 `${input}` 处理，把原始复制内容交给目标包名——这不会启动应用首页。需要真正打开深链时，请填写目标模板。
+
+**分发规则**（`dispatch`）保留自己的 `actionMode`，模板结果重新进入分发链（最多 3 轮），而不是直接构造普通跳转：
+
+- **直接变换**（`parse_resolve`）：不请求网络，`${redirectUrl}` 等于当前输入
+- **HTTP 解析**（`http_resolve`）：跟随一次 HTTP 重定向，结果通过 `${redirectUrl}` 提供
+- **网页解析**（`webview_resolve`）：HTTP 未取得新地址时等待隐藏 WebView 的页面脚本跳转，结果通过 `${redirectUrl}` 提供
+
+旧分发规则中的 `parse_and_open` / `webview_resolve_and_open` 应分别写为 `parse_resolve` / `http_resolve`。分发规则不直接打开应用，目标包名留空。
 
 ### 模板变量
 
@@ -59,36 +113,67 @@ HyperCopy 支持自定义规则，让你可以为任意应用编写复制直达�
 
 | 变量 | 含义 |
 |------|------|
-| `${p1}`、`${p2}` | 参数正则提取的第 1、2 个参数 |
+| `${r}` | 唯一提取正则的第 1 个捕获组 |
+| `${r_2}` | 第 2 个捕获组；后续组依次为 `${r_3}`、`${r_4}` |
 | `${input}` | 原始复制内容 |
-| `${redirectUrl}` | 网页解析后的重定向地址（仅网页解析模式） |
+| `${url:input}` | 从原始复制内容中提取的第一个 URL，适合带前后缀文案的链接 |
+| `${raw:变量名}` | 不进行 URI 编码的原始变量值，适合 `intent://` 模板 |
+| `${redirectUrl}` | 仅分发规则可用，值取决于分发执行模式；普通规则不提供 |
+
+未提取到的变量会替换为空。合并多个提取正则后，要同步更新捕获组编号，例如原第二个正则的第 2 组应改为合并后的 `${r_2}`。
+
+::: warning 与应用版本的兼容性
+字段名和捕获组变量名都需要与应用版本匹配，否则规则会静默失效。
+
+- **字段名**：本仓库规则使用 `matchContent` / `extractRegex`。应用目前读取的是 `matchRegex` / `parameterRegex`（并兼容读旧数组字段 `triggerRegexes` / `extractionRegexes`）。若应用尚未识别新字段名，规则会被读成空匹配正则与空模板，表现为匹配失效或直接把原始内容交给目标应用。
+- **变量名**：捕获组变量同理。本仓库规则使用 `${r}`、`${r_2}`，应用侧注册的键必须与之一致；若应用改用 `${r1}`、`${r1_2}` 命名，需同步把仓库规则中的 `${r}` / `${r_2}` / `${raw:r}` 一起改掉，否则这些变量取不到值。
+:::
+
+### URL 组件解析
+
+只有确实需要 URL 组件时才开启 `urlParsingEnabled`。始终从参数正则的提取结果解析，参数正则为空时提取结果就是原始输入；输入必须符合 Java `URI` 语法并带 scheme，允许自定义 scheme。
+
+开启后可使用 `${r_protocol}`、`${r_host}`、`${r_port}`、`${r_encoded_path}`、`${r_segmentN}`、`${r_parameter_xxxx}` 和 `${r_fragment}`。其中 `r_encoded_path` 保留百分号编码，路径段与 fragment 解码；查询参数名按 UTF-8 解码，同名参数取首个值。
+
+无法解析 URI，或非空提取正则没有产生首个捕获值时，返回 `invalid_url` 并停止跳转，不执行系统链接兜底。
 
 ### 示例规则
 
-**B站视频**（解析后打开）
+**B站视频**（链接规则）
 
 复制 `https://www.bilibili.com/video/BV1xx` → 打开哔哩哔哩 App 对应视频
 
-- 匹配正则：`.*bilibili\.com.*`
+- 匹配内容：`.*bilibili\.com.*`
 - 参数正则：`.*\/video\/(BV[0-9A-Za-z]+).*`
-- 目标模板：`bilibili://video/${p1}`
+- 目标模板：`bilibili://video/${r}`
 - 目标包名：`tv.danmaku.bili`
 
-**高德地址**（直接打开）
+**高德地址**（文本规则）
 
 复制包含「地址」「省」「市」的文本 → 直接用高德搜索该地址
 
-- 匹配正则：`(?=.*(地址|省|市|镇)).{10,}`
+- 匹配内容：`(?=.*(地址|省|市|镇)).{10,}`
 - 目标模板：`androidamap://poi?keywords=${input}`
 - 目标包名：`com.autonavi.minimap`
 
-**抖音短链接**（网页解析后打开）
+**抖音短链**（链接规则）
 
-复制 `https://v.douyin.com/xxxxx` → 经网页解析后打开抖音对应视频
+复制 `https://v.douyin.com/xxxxx` → 提取视频 ID 后打开抖音对应视频
 
-- 匹配正则：`.*v\.douyin\.com.*`
-- 目标模板：`snssdk1128://aweme/detail/${r1}`
+- 匹配内容：`.*v\.douyin\.com.*`
+- 参数正则：`\/(?:note|video)\/([^\/?#]+)`
+- 目标模板：`snssdk1128://aweme/detail/${r}`
 - 目标包名：`com.ss.android.ugc.aweme`
+
+**短链还原**（分发规则）
+
+复制 `https://t.cn/xxxxx` → 跟随一次 HTTP 重定向后，把还原结果交回分发链继续处理
+
+- 类别：`dispatch`
+- 执行方式：`http_resolve`
+- 匹配内容：`.*t\.cn.*`
+- 参数正则：留空
+- 目标模板：`${redirectUrl}`
 
 ## 测试规则
 
@@ -98,12 +183,12 @@ HyperCopy 支持自定义规则，让你可以为任意应用编写复制直达�
 
 1. 复制一条测试文本或链接（例如分享一条抖音视频链接）
 2. 观察 HyperCopy 是否自动识别并跳转到目标 App
-3. 如果未跳转，检查匹配正则能否命中复制内容、规则开关是否已开启
+3. 如果未跳转，检查匹配内容能否命中复制内容、规则开关是否已开启
 4. 如果跳转目标错误，检查参数正则和目标模板的变量是否正确
 
 ### 常见问题排查
 
-- **规则不触发**：确认规则开关已开启；检查匹配正则是否能命中复制的文本
-- **跳转目标错误**：检查参数正则的捕获组顺序是否与模板变量 `${p1}`、`${p2}` 对应
+- **规则不触发**：确认规则开关已开启；检查匹配内容是否能命中复制的文本
+- **模板变量为空**：确认变量名与应用版本一致（`${r}` 还是 `${r1}`），并检查参数正则是否真的命中
 - **目标 App 未打开**：确认目标包名正确，且目标 App 已安装
-- **短链接无反应**：短链接需使用「网页解析后打开」模式，让应用先解析出真实跳转地址
+- **短链接无反应**：短链接需要先还原成真实地址，可改用 `dispatch` 分发规则做一次 HTTP 解析

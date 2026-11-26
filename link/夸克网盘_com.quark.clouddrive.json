@@ -3,21 +3,10 @@
   "name": "夸克网盘",
   "category": "link",
   "enabled": true,
-  "actionMode": "direct_open",
-  "matchRegex": "pan\\.quark\\.cn",
-  "parameterRegex": ".*(.+).*",
-  "triggerRegexes": [
-    "pan\\.quark\\.cn"
-  ],
-  "extractionRegexes": [
-    ".*(.+).*"
-  ],
-  "parseAfterRedirect": false,
-  "target": {
-    "type": "url",
-    "template": "",
-    "packageName": "com.quark.clouddrive",
-    "action": "android.intent.action.MAIN"
-  },
+  "matchType": "regex",
+  "matchContent": "pan\\.quark\\.cn",
+  "extractRegex": ".*(.+).*",
+  "template": "",
+  "targetPackage": "com.quark.clouddrive",
   "createdAt": 1782893786187
 }

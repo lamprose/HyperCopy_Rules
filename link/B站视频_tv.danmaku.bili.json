@@ -3,15 +3,10 @@
   "name": "B站视频",
   "category": "link",
   "enabled": true,
-  "actionMode": "parse_and_open",
-  "matchRegex": ".*bilibili\\.com.*",
-  "parameterRegex": ".*\\\/video\\\/((?:BV[0-9A-Za-z]+|av[0-9]+)).*",
-  "target": {
-    "type": "url",
-    "template": "bilibili:\/\/video\/${p1}",
-    "packageName": "tv.danmaku.bili",
-    "action": "android.intent.action.VIEW"
-  },
-  "sourceUrl": "https:\/\/www.bilibili.com\/video\/",
+  "matchType": "regex",
+  "matchContent": ".*bilibili\\.com.*",
+  "extractRegex": ".*\\\/video\\\/((?:BV[0-9A-Za-z]+|av[0-9]+)).*",
+  "template": "bilibili:\/\/video\/${r}",
+  "targetPackage": "tv.danmaku.bili",
   "createdAt": 1782825612716
 }

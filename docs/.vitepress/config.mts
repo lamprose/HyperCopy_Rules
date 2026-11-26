@@ -4,7 +4,7 @@ import path from 'path'
 
 const root = path.resolve(__dirname, '../..')
 const publicDir = path.join(root, 'docs', 'public', 'rules')
-const srcDirs = ['link', 'text']
+const srcDirs = ['link', 'text', 'dispatch']
 const index: { id?: string; name: string; category: string; file: string }[] = []
 
 for (const dir of srcDirs) {

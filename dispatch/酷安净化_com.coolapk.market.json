@@ -3,23 +3,11 @@
   "name": "酷安净化",
   "category": "dispatch",
   "enabled": true,
-  "actionMode": "parse_and_open",
+  "actionMode": "parse_resolve",
   "matchType": "regex",
-  "matchRegex": ".*coolapk1s\\.com/.*",
-  "parameterRegex": "(?:https?://)?(?:www\\.)?coolapk1s\\.com(/[^\\s]*)",
-  "triggerRegexes": [
-    ".*coolapk1s\\.com/.*"
-  ],
-  "extractionRegexes": [
-    "(?:https?://)?(?:www\\.)?coolapk1s\\.com(/[^\\s]*)"
-  ],
-  "parseAfterRedirect": false,
+  "matchContent": ".*coolapk1s\\.com/.*",
+  "extractRegex": "(?:https?://)?(?:www\\.)?coolapk1s\\.com(/[^\\s]*)",
   "clearClipboardAfterJump": false,
-  "target": {
-    "type": "url",
-    "template": "https://www.coolapk.com${raw:r1}",
-    "packageName": "",
-    "action": "android.intent.action.VIEW"
-  },
+  "template": "https://www.coolapk.com${raw:r}",
   "createdAt": 1795529033994
 }

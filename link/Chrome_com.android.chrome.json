@@ -2,21 +2,10 @@
   "name": "Chrome",
   "category": "link",
   "enabled": true,
-  "actionMode": "direct_open",
-  "matchRegex": "https?:\/\/[^\\s]+",
-  "parameterRegex": ".*",
-  "triggerRegexes": [
-    "https?:\/\/[^\\s]+"
-  ],
-  "extractionRegexes": [
-    ".*"
-  ],
-  "parseAfterRedirect": false,
-  "target": {
-    "type": "url",
-    "template": "${url:input}",
-    "packageName": "com.android.chrome",
-    "action": "android.intent.action.VIEW"
-  },
+  "matchType": "regex",
+  "matchContent": "https?:\/\/[^\\s]+",
+  "extractRegex": ".*",
+  "template": "${url:input}",
+  "targetPackage": "com.android.chrome",
   "createdAt": 1752200000000
 }

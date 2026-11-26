@@ -3,22 +3,11 @@
   "name": "Bilibili短链接",
   "category": "link",
   "enabled": true,
-  "actionMode": "webview_resolve_and_open",
-  "matchRegex": ".*b23\\.tv.*|.*bilibili\\.com\/video\/.*|.*bilibili\\.com\/bangumi\/.*",
-  "parameterRegex": "\/(video|bangumi)\/([A-Za-z0-9]+)",
-  "triggerRegexes": [
-    ".*b23\\.tv.*|.*bilibili\\.com\/video\/.*|.*bilibili\\.com\/bangumi\/.*"
-  ],
-  "extractionRegexes": [
-    "\/(video|bangumi|opus)\/([A-Za-z0-9]+)"
-  ],
-  "parseAfterRedirect": true,
+  "matchType": "regex",
+  "matchContent": ".*b23\\.tv.*|.*bilibili\\.com\/video\/.*|.*bilibili\\.com\/bangumi\/.*",
+  "extractRegex": "/(video|bangumi|opus)/([A-Za-z0-9]+)",
   "clearClipboardAfterJump": true,
-  "target": {
-    "type": "url",
-    "template": "bilibili:\/\/${p1}\/${p2}",
-    "packageName": "tv.danmaku.bili",
-    "action": "android.intent.action.VIEW"
-  },
+  "template": "bilibili:\/\/${r}\/${r_2}",
+  "targetPackage": "tv.danmaku.bili",
   "createdAt": 1782890650489
 }

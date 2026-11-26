@@ -3,21 +3,11 @@
   "name": "抖音极速版",
   "category": "link",
   "enabled": true,
-  "actionMode": "webview_resolve_and_open",
-  "matchRegex": ".*v\\.douyin\\.com.*",
-  "parameterRegex": "\/(?:note|video)\/([^\/?#]+)",
-  "triggerRegexes": [
-    ".*v\\.douyin\\.com.*"
-  ],
-  "extractionRegexes": [
-    "\/(?:note|video)\/([^\/?#]+)"
-  ],
+  "matchType": "regex",
+  "matchContent": ".*v\\.douyin\\.com.*",
+  "extractRegex": "\/(?:note|video)\/([^\/?#]+)",
   "parseAfterRedirect": true,
-  "target": {
-    "type": "url",
-    "template": "snssdk2329:\/\/aweme\/detail\/${r1}",
-    "packageName": "com.ss.android.ugc.aweme.lite",
-    "action": "android.intent.action.VIEW"
-  },
+  "template": "snssdk2329:\/\/aweme\/detail\/${r}",
+  "targetPackage": "com.ss.android.ugc.aweme.lite",
   "createdAt": 1782840891151
 }
